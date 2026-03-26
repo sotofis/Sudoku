@@ -2,11 +2,11 @@ import { useNavigate } from "react-router-dom";
 import type { Mode } from "../types";
 import { loadData, getStreak } from "../utils/storage";
 
-const MODE_CARDS: { mode: Mode; title: string; description: string; accent: string; symbol: string }[] = [
-  { mode: "classic", title: "Classic", description: "Traditional puzzle, your pace", accent: "bg-teal/10 text-teal", symbol: "I" },
-  { mode: "timed", title: "Timed", description: "Race the clock", accent: "bg-amber/10 text-amber", symbol: "II" },
-  { mode: "zen", title: "Zen", description: "No pressure, just flow", accent: "bg-sage/10 text-sage", symbol: "III" },
-  { mode: "daily", title: "Daily", description: "Fresh puzzle each day", accent: "bg-rose/10 text-rose", symbol: "IV" },
+const MODE_CARDS: { mode: Mode; title: string; description: string; accentColor: string; symbol: string }[] = [
+  { mode: "classic", title: "Classic", description: "Traditional puzzle, your pace", accentColor: "text-teal border-teal/30", symbol: "I" },
+  { mode: "timed", title: "Timed", description: "Race the clock", accentColor: "text-amber border-amber/30", symbol: "II" },
+  { mode: "zen", title: "Zen", description: "No pressure, just flow", accentColor: "text-sage border-sage/30", symbol: "III" },
+  { mode: "daily", title: "Daily", description: "Fresh puzzle each day", accentColor: "text-rose border-rose/30", symbol: "IV" },
 ];
 
 export function Home() {
@@ -30,7 +30,7 @@ export function Home() {
 
       {/* Mode cards */}
       <div className="grid grid-cols-2 gap-4 w-full max-w-[420px] mb-10">
-        {MODE_CARDS.map(({ mode, title, description, accent, symbol }, idx) => {
+        {MODE_CARDS.map(({ mode, title, description, accentColor, symbol }, idx) => {
           const saved = data.currentGames[mode];
           return (
             <button
@@ -44,17 +44,17 @@ export function Home() {
                 transition-all duration-300 ease-out overflow-hidden`}
             >
               {/* Roman numeral watermark */}
-              <span className="absolute -right-1 -top-2 font-display text-[64px] font-bold text-ink/[0.03] leading-none select-none">
+              <span className="absolute -right-1 -bottom-3 font-display text-[72px] font-bold text-ink/[0.03] leading-none select-none pointer-events-none">
                 {symbol}
               </span>
 
-              <div className={`inline-flex px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wide uppercase mb-4 ${accent}`}>
+              {/* Accent bar */}
+              <div className={`w-8 h-0.5 rounded-full mb-4 ${accentColor} bg-current opacity-60`} />
+
+              <div className="font-display text-[22px] font-semibold text-ink group-hover:text-amber transition-colors duration-300 leading-tight">
                 {title}
               </div>
-              <div className="font-display text-xl font-semibold text-ink group-hover:text-amber transition-colors duration-300">
-                {title}
-              </div>
-              <div className="text-[13px] text-ink-muted mt-1.5 font-light leading-snug">
+              <div className="text-[13px] text-ink-muted mt-2 font-light leading-snug">
                 {description}
               </div>
               {saved && (
